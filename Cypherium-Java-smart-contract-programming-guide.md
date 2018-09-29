@@ -199,17 +199,17 @@ http-server
 把刚生成的二进制字符串粘到Java contract bytecode多行文本框。
 
 在From Account账户有余额的情况下，点击Deploy按钮后，会把您的java合约部署到区块链中。  
-<img src="http://ofngo1cge.bkt.clouddn.com/deploy_submitted.png" width="100%" height="100%" />
-并会弹出合约地址信息：
-![](http://ofngo1cge.bkt.clouddn.com/contract_address.png)
+<!-- <img src="http://ofngo1cge.bkt.clouddn.com/deploy_submitted.png" width="100%" height="100%" /> -->
+并会弹出合约地址信息。
+<!-- ![](http://ofngo1cge.bkt.clouddn.com/contract_address.png) -->
 点击Get contract info按钮获取区块链中的合约信息。  
-![](http://ofngo1cge.bkt.clouddn.com/contract_info.png)
+<!-- ![](http://ofngo1cge.bkt.clouddn.com/contract_info.png) -->
 在文本框中输入转账金额，并点击Transfer按钮，付款方就会向收款方转账。  
-![](http://ofngo1cge.bkt.clouddn.com/transfer.png)
+<!-- ![](http://ofngo1cge.bkt.clouddn.com/transfer.png) -->
 点击From's Balance按钮查看付款账户的余额。  
-![](http://ofngo1cge.bkt.clouddn.com/from_balance.png)
+<!-- ![](http://ofngo1cge.bkt.clouddn.com/from_balance.png) -->
 点击To's Balance按钮查看收款账户的余额。  
-![](http://ofngo1cge.bkt.clouddn.com/to_balance.png)
+<!-- ![](http://ofngo1cge.bkt.clouddn.com/to_balance.png) -->
 
 Click "Deploy" button to deploy the contract to the blockchain.  
 Click "Get contract info" button to see the contract info.  
