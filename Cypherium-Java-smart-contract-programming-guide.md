@@ -5,25 +5,35 @@
 目录结构介绍：
 ```
 ├── client              //客户端
-│   ├── cypher          //可执行文件
+│   ├── cypher          //可执行文件cypher
 │   ├── jdk             //Java Development Kit
 │   ├── genesis.json    //初始化创世区块所需文件
-│   └── db              //自定义数据库目录
+│   ├── db              //自定义数据库目录
+│   └── executable_file //可执行文件
+│       ├── Linux       //Linux版本
+│       │    └── cypher
+│       ├── Mac         //Mac版本
+│       │    └── cypher
+│       └── Windows     //Windows版本
+│            └── cypher
 ├── file2str            //class文件生成二进制字符串工具
 │   ├── file2str.go     //go源码
-│   ├── Windows         //Windows版本
-│   │   └── file2str.exe
-│   ├── Linux           //linux版本
+│   ├── Linux           //Linux版本
 │   │   └── file2str
-│   └── Mac             //Mac版本
-│       └── file2str
+│   ├── Mac             //Mac版本
+│   │   └── file2str
+│   └── Windows         //Windows版本
+│       └── file2str.exe
 └── src
     ├── HelloWorld.java //Java智能合约
     ├── index.html      //合约部署页面
     └── web3.js
 ```
-接下来的操作步骤，默认在`ContractExample/client`目录执行。
-
+接下来的操作步骤，默认在`ContractExample/client`目录执行。  
+请根据操作系统，把合适的可执行文件cypher，复制到client下，如：
+```
+cp executable_file/Mac/cypher ./
+```
 2. 初始化节点的创世区块。datadir为自行指定的数据库目录，如db。
 ```
 ./cypher --datadir db init genesis.json
@@ -47,8 +57,17 @@ cph.getBalance("your account address")
 ```
 8. 您可以通过以下方法，把您账户中的资金转给其他账户。
 ```
-cph.sendTransaction()
+cph.sendTransaction(from,to,value,gas,gasPrice,data,nonce,Function)
 ```
+- from: String - 指定的发送者的地址。
+- to: String - （可选）交易消息的目标地址，如果是合约创建，则不填.
+- value: Number|String|BigNumber - （可选）交易携带的货币量，以wei为单位。如果合约创建交易，则为初始的基金。
+- gas: Number|String|BigNumber - （可选）默认是自动，交易可使用的gas，未使用的gas会退回。
+- gasPrice: Number|String|BigNumber - （可选）默认是自动确定，交易的gas价格，默认是网络gas价格的平均值 。
+- data: String - （可选）或者包含相关数据的字节字符串，如果是合约创建，则是初始化要用到的代码。
+- nonce: Number - （可选）整数，使用此值，可以允许你覆盖你自己的相同nonce的，正在pending中的交易11。
+- Function - 回调函数，用于支持异步的方式执行7。
+
 9. 通过以下命令查看现在共识到第几个区块了。
 ```
 cph.txBlockNumber
