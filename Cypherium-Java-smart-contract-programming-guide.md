@@ -199,7 +199,7 @@ http-server
 把刚生成的二进制字符串粘到Java contract bytecode多行文本框。
 
 在From Account账户有余额的情况下，点击Deploy按钮后，会把您的java合约部署到区块链中。  
-![](http://ofngo1cge.bkt.clouddn.com/deploy_submitted.png)
+<img src="http://ofngo1cge.bkt.clouddn.com/deploy_submitted.png" width=896 height=252 />
 并会弹出合约地址信息：
 ![](http://ofngo1cge.bkt.clouddn.com/contract_address.png)
 点击Get contract info按钮获取区块链中的合约信息。  
