@@ -1,8 +1,11 @@
+# Developers' Guide
+<p align="center">
+　　<img src="https://github.com/cypherium/ContractExample/blob/master/logo.jpeg">
+</p>
 
-Main entry points:
+<p align="center">
+  <a href="https://github.com/cypherium/ContractExample/wiki/Cypherium-Java-smart-contract-programming-guide">English</a> |
+  <a href="https://github.com/cypherium/ContractExample/wiki/Cypherium-Java-smart-contract-programming-guide-zh">中文</a> |
+</p>
 
-[Developers' Guide](https://github.com/cypherium/ContractExample/wiki/Cypherium-Java-smart-contract-programming-guide)
 
-[开发者指南](https://github.com/cypherium/ContractExample/wiki/Cypherium-Java-smart-contract-programming-guide-zh)
-
-Sidebar lists all pages.
