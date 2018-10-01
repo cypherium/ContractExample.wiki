@@ -6,7 +6,7 @@
 ```
 ├── client              //客户端
 │   ├── cypher          //可执行文件cypher
-│   ├── jdk             //Java Development Kit
+│   ├── jdk             //Java Development Kit 1.8+
 │   ├── genesis.json    //初始化创世区块所需文件
 │   ├── db              //自定义数据库目录
 │   └── executable_file //可执行文件
