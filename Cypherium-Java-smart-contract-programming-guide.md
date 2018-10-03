@@ -204,7 +204,7 @@ chmod -R 777 ../file2str
 ```
 npm install http-server -g 
 
-pm i http-server
+npm i http-server
 
 yarn -g http-server
 ```
