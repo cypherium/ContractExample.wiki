@@ -40,7 +40,7 @@ cp executable_file/Mac/cypher ./
 ```
 3. 启动节点。
 ```
-./build/bin/cypher --datadir db --networkid 123666 --port 7000 --rpcport 8000  --rpc --rpccorsdomain "*" --rpcaddr 0.0.0.0
+./cypher --datadir db --networkid 123666 --port 7000 --rpcport 8000  --rpc --rpccorsdomain "*" --rpcaddr 0.0.0.0
 ``` 
 4. 启动节点的js交互窗口(用上一步成的ipc文件)：
 ```
