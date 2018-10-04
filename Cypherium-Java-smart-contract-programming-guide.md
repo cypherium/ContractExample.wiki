@@ -55,7 +55,10 @@ personal.newAccount("your password")
 ```
 cph.getBalance("your account address")
 ```
-8. 您可以通过以下方法，把您账户中的资金转给其他账户。
+8. 您可以通过以下方法，把您账户中的资金转给其他账户，需要先解锁账户。
+```
+personal.unlockAccount("your account")
+```
 ```
 cph.sendTransaction(from,to,value,gas,gasPrice,data,nonce,Function)
 ```
@@ -67,6 +70,10 @@ gasPrice: Number|String|BigNumber - （可选）默认是自动确定，交易�
 data: String - （可选）或者包含相关数据的字节字符串，如果是合约创建，则是初始化要用到的代码。  
 nonce: Number - （可选）整数，使用此值，可以允许你覆盖你自己的相同nonce的，正在pending中的交易11。  
 Function - 回调函数，用于支持异步的方式执行。  
+如：  
+```
+cph.sendTransaction({from:"from address", to:"to address", value: web3.toWei(0.05, "ether")})
+```
 9. 通过以下命令查看现在共识到第几个区块了。  
 ```
 cph.txBlockNumber
