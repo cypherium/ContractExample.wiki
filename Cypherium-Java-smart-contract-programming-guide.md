@@ -1,95 +1,96 @@
-代币就是数字货币，比特币、以太币就是一个代币。利用Cypherium的java智能合约可以轻松编写出属于自己的代币。这些代币是建立在区块链之上，代表你拥有并可转让给其他人的数字资产。现在我们就来看看怎样创建一个这样的代币。
+Token is a digital currency,like Bitcoin or Ethereum.It's easy to write your own tokens with Cypherium's java smart contract.These tokens are built on blockchain.Representing the digital assets you own,which you can also transfer to others.Now let's see how to create such a token.
 
-# 准备工作：
-1. 下载示例代码。https://github.com/cypherium/ContractExample  
-目录结构介绍：
+# Prepare：
+1. Download sample code. https://github.com/cypherium/ContractExample  
+Introduction to the Standard Directory Layout:
 ```
-├── client              //客户端
-│   ├── cypher          //可执行文件cypher
-│   ├── jdk             //Java Development Kit 1.8+
-│   ├── genesis.json    //初始化创世区块所需文件
-│   ├── db              //自定义数据库目录
-│   └── executable_file //可执行文件
-│       ├── Linux       //Linux版本
+├── client              
+│   ├── cypher          //Executable file cypher
+│   ├── jdk 1.8+        //Java Development Kit 1.8+
+│   ├── genesis.json    //Initialize the files needed for the genesis block
+│   ├── db              //Custom database directory
+│   └── executable_file 
+│       ├── Linux
 │       │    └── cypher
-│       ├── Mac         //Mac版本
+│       ├── Mac
 │       │    └── cypher
-│       └── Windows     //Windows版本
+│       └── Windows
 │            └── cypher
-├── file2str            //class文件生成二进制字符串工具
-│   ├── file2str.go     //go源码
-│   ├── Linux           //Linux版本
+├── file2str            //Generate a binary string tool from the class file
+│   ├── file2str.go     //Tool source
+│   ├── Linux
 │   │   └── file2str
-│   ├── Mac             //Mac版本
+│   ├── Mac
 │   │   └── file2str
-│   └── Windows         //Windows版本
+│   └── Windows
 │       └── file2str.exe
 └── src
-    ├── HelloWorld.java //Java智能合约
-    ├── index.html      //合约部署页面
+    ├── HelloWorld.java //Java smart contract
+    ├── index.html      //Contract deployment page
     └── web3.js
 ```
-接下来的操作步骤，默认在`ContractExample/client`目录执行。  
-请根据操作系统，把合适的可执行文件cypher，复制到client下，如：
+The next steps are performed in the `ContractExample/client` directory. 
+
+Please copy the appropriate executable cypher to the `ContractExample/client` according to your operating system, such as:
 ```
 cp executable_file/Mac/cypher ./
 ```
-2. 初始化节点的创世区块。datadir为自行指定的数据库目录，如db。
+2. Initialize the node's genesis block.The parameter datadir is your custom database directory, such as db.
 ```
 ./cypher --datadir db init genesis.json
 ```
-3. 启动节点。
+3. Start node。
 ```
 ./cypher --datadir db --networkid 123666 --port 7000 --rpcport 8000  --rpc --rpccorsdomain "*" --rpcaddr 0.0.0.0
 ``` 
-4. 启动节点的js交互窗口(用上一步成的ipc文件)：
+4. Start the js interactive interface of the node (using the ipc file from the previous step):
 ```
 ./cypher attach db/cypher.ipc
 ```
-5. 创建账户。
+5. Create Account。
 ```
 personal.newAccount("your password")
 ```
-6. 请联系我们，给您的测试账户中，转入一些可供测试的代币。邮箱地址：xxx
-7. 查看您的账户余额。
+6. Please contact us to transfer your test account to some tokens for testing.Email：1643995620@qq.com
+7. View your account balance.
 ```
 cph.getBalance("your account address")
 ```
-8. 您可以通过以下方法，把您账户中的资金转给其他账户，需要先解锁账户。
+8. You can transfer the tokens in your account to other accounts by the following method, you need to unlock the account first.
 ```
 personal.unlockAccount("your account")
 ```
 ```
 cph.sendTransaction(from,to,value,gas,gasPrice,data,nonce,Function)
 ```
-from: String - 指定的发送者的地址。  
-to: String - （可选）交易消息的目标地址，如果是合约创建，则不填。  
-value: Number|String|BigNumber - （可选）交易携带的货币量，以wei为单位。如果合约创建交易，则为初始的基金。  
-gas: Number|String|BigNumber - （可选）默认是自动，交易可使用的gas，未使用的gas会退回。  
-gasPrice: Number|String|BigNumber - （可选）默认是自动确定，交易的gas价格，默认是网络gas价格的平均值 。  
-data: String - （可选）或者包含相关数据的字节字符串，如果是合约创建，则是初始化要用到的代码。  
-nonce: Number - （可选）整数，使用此值，可以允许你覆盖你自己的相同nonce的，正在pending中的交易11。  
-Function - 回调函数，用于支持异步的方式执行。  
-如：  
+from: String - The address for the sending account.  
+to: String - (optional) The destination address of the message, left undefined for a contract-creation transaction.  
+value: Number|String|BigNumber - (optional) The value transferred for the transaction in Wei, also the endowment if it's a contract-creation transaction.  
+gas: Number|String|BigNumber - (optional) The amount of gas to use for the transaction (unused gas is refunded).  
+gasPrice: Number|String|BigNumber - (optional) The price of gas for this transaction in wei, defaults to the mean network gas price.  
+data: String - (optional) Either a byte string containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.  
+nonce: Number -  (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.  
+Function - (optional) If you pass a callback the HTTP request is made asynchronous. See this note for details.  
+Such as:
 ```
 cph.sendTransaction({from:"from address", to:"to address", value: web3.toWei(0.05, "ether")})
 ```
-9. 通过以下命令查看现在共识到第几个区块了。  
+9. Use the following command to see how many blocks are consensus.  
 ```
 cph.txBlockNumber
 ```
 # API
-ERC20是以太坊定义的一个代币标准。要求我们在实现代币的时候必须要遵守的协议，如指定代币名称、总量、实现代币交易函数等，只有支持了协议才能被以太坊钱包支持。
-Cypherium的代币标准接口如下：
+ERC-20 is a technical standard used for smart contracts on the Ethereum blockchain for implementing tokens.The clear majority of tokens issued on the Ethereum blockchain are ERC-20 compliant.
+Cypherium's token standard interface is as follows:
 ```java
 package javax.cypher;
 
 public final class Cypnet {
     /**
-     * 设置代币信息。
-     * @param symbol 代币符号
-     * @param name 代币名称
-     * @param totalSupply 发行代币总量
+     * Set token information.
+     * @param symbol Token symbol
+     * @param name Token name
+     * @param totalSupply Total number of tokens to be issued.
      * @param _owner 合约拥有者账户地址，传""空时，代表默认为创建者账户地址
      * @return
      */
