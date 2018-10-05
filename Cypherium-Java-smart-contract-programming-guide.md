@@ -213,7 +213,7 @@ Now go to CypherTestNet/web3-cypher.js directory, and run:
 ```
 http-server
 ```
-用浏览器访问http://127.0.0.1:8080  把刚生成的二进制字符串粘到Java contract bytecode文本框。  
+Go to http://127.0.0.1:8080  paste the converted bytes into the Java contract bytecode field.  
 在From Account账户有余额的情况下，点击Deploy按钮后，会把您的java合约部署到区块链中。并会弹出合约地址信息。    
 <!-- <img src="http://ofngo1cge.bkt.clouddn.com/deploy_submitted.png" width="100%" height="100%" /> -->
 并会弹出合约地址信息。
