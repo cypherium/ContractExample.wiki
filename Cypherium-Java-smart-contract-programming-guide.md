@@ -214,17 +214,17 @@ Now go to CypherTestNet/web3-cypher.js directory, and run:
 http-server
 ```
 Go to http://127.0.0.1:8080  paste the converted bytes into the Java contract bytecode field.  
-在From Account账户有余额的情况下，点击Deploy按钮后，会把您的java合约部署到区块链中。并会弹出合约地址信息。    
+In the case where the From Account has a balance, clicking the Deploy button will deploy your java contract to the blockchain. The contract address information will pop up.  
 <!-- <img src="http://ofngo1cge.bkt.clouddn.com/deploy_submitted.png" width="100%" height="100%" /> -->
-并会弹出合约地址信息。
+The contract address information will pop up.
 <!-- ![](http://ofngo1cge.bkt.clouddn.com/contract_address.png) -->
-点击Get contract info按钮获取区块链中的合约信息。  
+Click the Get contract info button to get the contract information in the blockchain. 
 <!-- ![](http://ofngo1cge.bkt.clouddn.com/contract_info.png) -->
-在文本框中输入转账金额，并点击Transfer按钮，付款方就会向收款方转账。  
+Enter the transfer amount in the text box and click the Transfer button, the payer will transfer the money to the payee.
 <!-- ![](http://ofngo1cge.bkt.clouddn.com/transfer.png) -->
-点击From's Balance按钮查看付款账户的余额。  
+Click the From's Balance button to view the balance of the payment account.
 <!-- ![](http://ofngo1cge.bkt.clouddn.com/from_balance.png) -->
-点击To's Balance按钮查看收款账户的余额。  
+Click the To's Balance button to view the balance of the receiving account.
 <!-- ![](http://ofngo1cge.bkt.clouddn.com/to_balance.png) -->
 
 Click "Deploy" button to deploy the contract to the blockchain.  
@@ -234,45 +234,44 @@ Click "To's Balance" button to see the payee's balance.
 Enter the transfer amount in the text box,and click "Transfer" button to make the payer transfer money to the payee.  
 
 # View deploy contract page
-接下来，我们来看看部署调用页面的流程。  
-1. web3如何调用java方法
-ABI全称Application Binary Interface, 是调用智能合约函数以及合约之间函数调用的消息编码格式定义,也可以理解为智能合约函数调用的接口说明. 类似Webservice里的SOAP协议一样；也就是定义操作函数签名，参数编码，返回结果编码等。使用ABI协议时必须要求在编译时知道类型,即强类型相关.
+Next, let's take a look at the process of deploying page.
+1.How to call java method on web3
+ABI's full name is Application Binary Interface, which is a message encoding format definition that calls a smart contract function and a function call between contracts. It can also be understood as an interface description of a smart contract function call. It is similar to the SOAP protocol in Webservice. When using the ABI protocol, you must define the type at compile time.
 
-如果想调用HelloWorld.java中的函数，需要把该函数追加到abi变量中，按照现有格式即可。比如说，我们想要调用HelloWorld.java中的getValue方法，就要把以下内容追加到abi变量中。
+If you want to call the function in HelloWorld.java, you need to append the function to the abi variable, according to the existing format. For example, if we want to call the getValue method in HelloWorld.java, we need to append the following to the abi variable.
 ```
 var abi=
 ...
 ,
 {
-        "constant":false,        //方法修饰符,false表示函数内可以修改状态变量
-        "inputs":[               //方法入参，数组里的每个对象都是一个参数说明
+        "constant":false,        //false means that the state variable can be modified within the function
+        "inputs":[               
             {
-                "name":"skey",   //第一个参数的名字
-                "type":"bytes32" //第一个参数的类型
+                "name":"skey",   
+                "type":"bytes32" 
             }
         ],
-        "outputs":[              //方法返回值，数组里的每个对象都是一个参数说明
+        "outputs":[              
             {
-                "name":"value",  //第一个参数的名字
-                "type":"bytes32" //第一个参数的类型
+                "name":"value",  
+                "type":"bytes32" 
             }
         ],
-        "name":"getValue",       //方法名
+        "name":"getValue",       
         "payable":false,
         "stateMutability":"nonpayable",
-        "type":"function"        //方法类型：function,constructor,fallback,event
+        "type":"function"        //available types：function,constructor,fallback,event
     }
 ]
 ```
-uint<M>:M为integer类型代表M bits,0 < M <= 256, M % 8 == 0，如uint32，uint8,uint256。  
-int<M>:同上。同为从8到256位的无符号整数。  
-uint和int:整型，分别是uint256和int256的别名。这也是上面的例子中函数参数类型是uint，转sha3码时要变成uint256的原因。  
-address:地址，20个字节，160bits，一个Ethereum地址，地址的类型也可以有成员作为所有合约的base。  
-bool:布尔类型，1个字节，true：1，false:0。  
-bytes<M>:固定大小的字节数组，0<M<=32,byte都是bytes1的别名。  
-bytes:动态分配大小字节数组。不是一个值类型。  
-String:动态大小UTF8编码的字符串,不是一个值类型。  
-尽量少用string。  
-2. 如何发布合约  
-web3.js对合约的操作进行了封装。发布合约时，可以使用web3.cph.contract的new方法。
-部署过程中需要主要的是，new方法的回调会执行两次，第一次是合约的交易创建完成，第二次是在某个地址上完成部署。需要注意的是只有在部署完成后，才能进行方法该用，否则会报错TypeError: javaContract.add is not a function。
+uint<M>:M bits,0 < M <= 256, M % 8 == 0，如uint32，uint8,uint256。  
+int<M>:Same as above ???  
+uint and int:aliases for uint256 and int256, respectively.  
+address:Address, 20 bytes, 160 bits, an Ethereum address, the type of address can also have members as the base for all contracts.  
+bool:boolean, 1 byte，true：1，false:0。  
+bytes<M>:Fixed size byte array，0<M<=32,bytes is the aliase for bytes1.
+bytes:Dynamically allocate size byte arrays. Not a value type.  
+String: Dynamic size UTF8 encoded string, not a value type.  
+2. How to deploy a contract
+Web3.js encapsulates the operation of the contract. When publishing a contract, you can use the new method of web3.cph.contract.
+The main steps in the deployment process is that the callback of the new method will be executed twice, the first time the transaction of the contract is created, and the second time the deployment is completed at an address. It should be noted that the method can only be used after the deployment is completed, otherwise, the TypeError: javaContract.add is not a function will be reported.
