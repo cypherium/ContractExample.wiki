@@ -39,7 +39,7 @@ cp executable_file/Mac/cypher ./
 ```
 ./cypher --datadir db init genesis.json
 ```
-3. Start node。
+3. Start node
 ```
 ./cypher --datadir db --networkid 123666 --port 7000 --rpcport 8000  --rpc --rpccorsdomain "*" --rpcaddr 0.0.0.0
 ``` 
@@ -47,7 +47,7 @@ cp executable_file/Mac/cypher ./
 ```
 ./cypher attach db/cypher.ipc
 ```
-5. Create Account。
+5. Create Account
 ```
 personal.newAccount("your password")
 ```
