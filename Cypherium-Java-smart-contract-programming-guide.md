@@ -51,7 +51,7 @@ cp executable_file/Mac/cypher ./
 ```
 personal.newAccount("your password")
 ```
-6. Please contact us to transfer your test account to some tokens for testing. Email：contact@cypherium.io
+6. Please contact us to transfer your test account some tokens for testing. Email：contact@cypherium.io
 7. View your account balance.
 ```
 cph.getBalance("your account address")
