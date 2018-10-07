@@ -1,4 +1,4 @@
-Token is a digital currency,like Bitcoin or Ethereum.It's easy to write your own tokens with Cypherium's java smart contract.These tokens are built on blockchain.Representing the digital assets you own,which you can also transfer to others.Now let's see how to create such a token.
+Token is a digital currency, like Bitcoin or Ethereum. It's easy to write your own tokens with Cypherium's Java smart contract. These tokens are built on blockchain, representing the digital assets you own, which you can also transfer to others. Now let's see how to create such a token.
 
 # Prepare：
 1. Download sample code. https://github.com/cypherium/ContractExample  
