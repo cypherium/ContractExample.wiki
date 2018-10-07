@@ -91,7 +91,7 @@ public final class Cypnet {
      * @param symbol Token symbol
      * @param name Token name
      * @param totalSupply Total number of tokens to be issued.
-     * @param _owner contract owner's account address，"" for a default address
+     * @param _owner contract owner's account address, "" for a default address
      * @return
      */
     public static native boolean setTokenInfo(String symbol, String name, long totalSupply, String _owner);
@@ -147,7 +147,7 @@ public final class Cypnet {
 }
 ```
 # Create contract
-Let's start creating our first JAVA smart contract (https://github.com/cypherium/ContractExample/blob/master/src/HelloWorld.java)，as follows：  
+Let's start creating our first JAVA smart contract (https://github.com/cypherium/ContractExample/blob/master/src/HelloWorld.java), as follows：  
 Now let's start creating the first Java smart contract.The code is as follows:
 ```java
 import javax.cypher.Cypnet;
@@ -189,7 +189,7 @@ javac -cp jdk/classes ../src/HelloWorld.java
 ```
 chmod -R 777 ../file2str
 ```
-3.Choose the proper `file2str` according to your OS，and then use it to convert HelloWorld.class into bytes. file2str HelloWorld.class，belowe is an example of MAC OS：
+3.Choose the proper `file2str` according to your OS, and then use it to convert HelloWorld.class into bytes. file2str HelloWorld.class, belowe is an example of MAC OS：
 ```
 ../file2str/Mac/file2str ../src/HelloWorld.class
 ```
@@ -264,12 +264,12 @@ var abi=
     }
 ]
 ```
-uint<M>:M bits,0 < M <= 256, M % 8 == 0，如uint32，uint8,uint256。  
+uint<M>:M bits,0 < M <= 256, M % 8 == 0, such as uint32, uint8,uint256。  
 int<M>:Same as above ???  
 uint and int:aliases for uint256 and int256, respectively.  
 address:Address, 20 bytes, 160 bits, an Ethereum address, the type of address can also have members as the base for all contracts.  
-bool:boolean, 1 byte，true：1，false:0。  
-bytes<M>:Fixed size byte array，0<M<=32,bytes is the aliase for bytes1.
+bool:boolean, 1 byte,true：1, false:0。  
+bytes<M>:Fixed size byte array, 0 < M <= 32, bytes is the alias for bytes1.
 bytes:Dynamically allocate size byte arrays. Not a value type.  
 String: Dynamic size UTF8 encoded string, not a value type.  
 2. How to deploy a contract
