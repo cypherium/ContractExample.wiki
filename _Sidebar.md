@@ -1,7 +1,7 @@
-Main Ethereum Wiki
+Main Cypherium Wiki
 
 ## Install and build
-Installing Ethereum
+Installing Cypherium
 
 Developers' Guide
 
